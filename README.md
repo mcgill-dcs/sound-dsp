@@ -11,3 +11,6 @@ Add an Embed web part and paste an iframe using the published HTTPS URL, width="
 
 ## Maintenance
 Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance and app.js for interaction. Keep the files together. The diagrams are schematic. Future releases can add full lessons, accurate labeled scientific plots, glossary and additional labs. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
+
+## v1.1 — Acoustics
+Six expanded lessons, worked examples, dedicated SVG diagrams, REAPER exercises and self-checks. Other modules and audio engine remain unchanged. Replace content.js, app.js and style.css to update v1.0.
