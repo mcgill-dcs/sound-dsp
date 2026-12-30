@@ -14,3 +14,6 @@ Edit content.js for concept notes (title, diagram key, overview, formula, exerci
 
 ## v1.1 — Acoustics
 Six expanded lessons, worked examples, dedicated SVG diagrams, REAPER exercises and self-checks. Other modules and audio engine remain unchanged. Replace content.js, app.js and style.css to update v1.0.
+
+## v1.2 — Digital audio
+Expanded Sampling, Quantization and Nyquist & Aliasing with worked examples, diagrams, REAPER exercises and self-checks. Existing acoustics and audio lab retained. Dedicated interactive sampling lab remains planned.
