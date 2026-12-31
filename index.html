@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DCS | Sound & Digital Signal Processing</title><link rel="stylesheet" href="style.css"><script defer src="content.js"></script><script defer src="app.js"></script><script defer src="additive.js"></script></head><body><header><strong>DCS</strong><span>Digital Composition Studio · McGill University</span></header><nav><a href="#home">Theory</a><a href="#module-0">Acoustics</a><a href="#module-1">Digital Audio</a><a href="#module-2">DSP</a><a href="#lab">Sound Lab</a></nav><main id="home"><section class="hero"><div><small>LEARNING RESOURCES / THEORY</small><h1>Sound & Digital<br>Signal Processing</h1><p>From acoustic vibrations to digital sound. Explore the fundamental principles behind electronic music and audio technology.</p></div><svg id="hero-wave" viewBox="0 0 300 120" aria-hidden="true"></svg></section><div id="modules"></div><section id="lab"><small>04 / EXPERIMENT</small><h2>Interactive Sound Lab</h2><div class="lab-jump"><a href="#waveform-lab">Waveform Explorer</a><a href="#additive-lab">Additive Synthesis Lab</a></div><div class="lab" id="waveform-lab"><h3>Waveform Explorer</h3><p>Explore frequency, amplitude and phase. Start with your device volume low.</p><label>Waveform <select id="type"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label><svg id="plot" viewBox="0 0 600 200" role="img" aria-label="Waveform over 20 milliseconds"></svg><div class="controls"><label>Frequency <output id="fv"></output><input id="freq" type="range" min="50" max="1000" value="220"></label><label>Amplitude <output id="av"></output><input id="amp" type="range" min="0" max="1" step=".01" value=".8"></label><label>Phase <output id="pv"></output><input id="phase" type="range" min="0" max="360" value="0"></label></div><p id="metrics"></p><button id="play">Play tone</button> <button id="reset" class="secondary">Reset</button><p class="muted">Audio is attenuated for demonstration. Phase controls the displayed waveform; absolute phase is not generally audible for a steady isolated tone.</p></div><div class="lab additive-lab" id="additive-lab">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DCS | Sound & Digital Signal Processing</title><link rel="stylesheet" href="style.css"><script defer src="content.js"></script><script defer src="app.js"></script><script defer src="additive.js"></script><script defer src="sampling.js"></script></head><body><header><strong>DCS</strong><span>Digital Composition Studio · McGill University</span></header><nav><a href="#home">Theory</a><a href="#module-0">Acoustics</a><a href="#module-1">Digital Audio</a><a href="#module-2">DSP</a><a href="#lab">Sound Lab</a></nav><main id="home"><section class="hero"><div><small>LEARNING RESOURCES / THEORY</small><h1>Sound & Digital<br>Signal Processing</h1><p>From acoustic vibrations to digital sound. Explore the fundamental principles behind electronic music and audio technology.</p></div><svg id="hero-wave" viewBox="0 0 300 120" aria-hidden="true"></svg></section><div id="modules"></div><section id="lab"><small>04 / EXPERIMENT</small><h2>Interactive Sound Lab</h2><div class="lab-jump"><a href="#waveform-lab">Waveform Explorer</a><a href="#additive-lab">Additive Synthesis Lab</a><a href="#sampling-lab">Sampling &amp; Aliasing Lab</a></div><div class="lab" id="waveform-lab"><h3>Waveform Explorer</h3><p>Explore frequency, amplitude and phase. Start with your device volume low.</p><label>Waveform <select id="type"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label><svg id="plot" viewBox="0 0 600 200" role="img" aria-label="Waveform over 20 milliseconds"></svg><div class="controls"><label>Frequency <output id="fv"></output><input id="freq" type="range" min="50" max="1000" value="220"></label><label>Amplitude <output id="av"></output><input id="amp" type="range" min="0" max="1" step=".01" value=".8"></label><label>Phase <output id="pv"></output><input id="phase" type="range" min="0" max="360" value="0"></label></div><p id="metrics"></p><button id="play">Play tone</button> <button id="reset" class="secondary">Reset</button><p class="muted">Audio is attenuated for demonstration. Phase controls the displayed waveform; absolute phase is not generally audible for a steady isolated tone.</p></div><div class="lab additive-lab" id="additive-lab">
   <div class="additive-heading">
     <div>
       <h3>Additive Synthesis Lab</h3>
@@ -72,6 +72,65 @@
       <li>Choose Inharmonic spectrum and inspect the frequency ratios. Move one ratio and listen to how the pitch impression and spectral pattern change.</li>
       <li>In Free mode, set two enabled partials to the same ratio with equal amplitudes. Set their phases to 0° and 180°: their contributions cancel. Disable all other partials to hear the cancellation.</li>
     </ol>
+  </details>
+</div>
+<div class="lab sampling-lab" id="sampling-lab">
+  <div class="additive-heading">
+    <div><h3>Sampling, Quantization &amp; Aliasing Lab</h3><p>Follow a continuous signal through sampling, amplitude quantization and reconstruction. Listen to the original and reconstructed signals under the same playback gain.</p></div>
+    <div class="additive-transport"><button class="secondary" type="button" id="sam-reset">Reset</button></div>
+  </div>
+  <div class="sampling-presets">
+    <label for="sam-preset">Experiment
+      <select id="sam-preset">
+        <option value="clean">Sampling below Nyquist</option>
+        <option value="alias">Aliasing (6 kHz → 2 kHz)</option>
+        <option value="quant">4-bit quantization</option>
+        <option value="filter">Anti-aliasing filter</option>
+        <option value="images">Reconstruction images</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+  </div>
+  <div class="sampling-settings">
+    <div class="sampling-group"><h4>1. Continuous signal</h4>
+      <label for="sam-shape">Signal<select id="sam-shape"><option value="sine">Sine</option><option value="two">Two harmonics (f, 2f)</option></select></label>
+      <label for="sam-freq">Frequency <output id="sam-freq-out"></output><input id="sam-freq" type="range" min="100" max="8000" step="50" value="1000"></label>
+      <label for="sam-amp">Amplitude scale <output id="sam-amp-out"></output><input id="sam-amp" type="range" min="0" max="1" step="0.01" value="0.8"></label>
+    </div>
+    <div class="sampling-group"><h4>2. Analog-to-digital conversion</h4>
+      <label for="sam-rate">Virtual sample rate<select id="sam-rate"><option>2000</option><option>4000</option><option selected>8000</option><option>12000</option><option>16000</option><option>24000</option><option>48000</option></select></label>
+      <label class="sampling-check"><input type="checkbox" id="sam-aa"> Ideal anti-aliasing filter</label>
+      <label class="sampling-check"><input type="checkbox" id="sam-quant" checked> Quantize amplitude</label>
+      <label for="sam-bits">Bit depth <output id="sam-bits-out"></output><input id="sam-bits" type="range" min="2" max="16" step="1" value="8"></label>
+    </div>
+    <div class="sampling-group"><h4>3. Digital-to-analog conversion</h4>
+      <label for="sam-method">Reconstruction<select id="sam-method"><option value="ideal">Band-limited (ideal periodic interpolation)</option><option value="hold">Zero-order hold</option><option value="linear">Linear interpolation</option></select></label>
+      <label for="sam-window">Time window<select id="sam-window"><option value="auto">Automatic</option><option value="2">2 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="20">20 ms</option></select></label>
+      <p class="muted">The virtual sample rate is independent of the device's Web Audio sample rate.</p>
+    </div>
+  </div>
+  <div class="sampling-metrics additive-metrics">
+    <div><span>Nyquist frequency</span><strong id="sam-nyq"></strong></div>
+    <div><span>Sample interval</span><strong id="sam-interval"></strong></div>
+    <div><span>Quantization levels</span><strong id="sam-levels"></strong></div>
+    <div><span>Quantization error (RMS)</span><strong id="sam-error"></strong></div>
+  </div>
+  <p class="sampling-notice" id="sam-notice"></p>
+  <div class="additive-plots">
+    <figure class="additive-figure"><figcaption><strong>Sampling &amp; quantization</strong><span>Original continuous signal, filtered signal (if enabled), sample values and quantized values.</span></figcaption><svg id="sam-adc" viewBox="0 0 480 218" role="img" aria-label="Original waveform and sample points"></svg><div class="sampling-legend"><span><i class="original-key"></i>Original</span><span><i class="filter-key"></i>Filtered</span><span><i class="sample-key"></i>Sampled</span><span><i class="quant-key"></i>Quantized</span></div></figure>
+    <figure class="additive-figure"><figcaption><strong>Reconstruction</strong><span>Original versus reconstructed continuous-time model.</span></figcaption><svg id="sam-dac" viewBox="0 0 480 218" role="img" aria-label="Original and reconstructed waveforms"></svg><div class="sampling-legend"><span><i class="original-key"></i>Original</span><span><i class="filter-key"></i>Reconstructed</span></div></figure>
+  </div>
+  <figure class="additive-figure sampling-spectrum"><figcaption><strong>One-sided line spectrum</strong><span>Original in gray; reconstructed in red. Includes quantization products and reconstruction images where present. Dashed marker: virtual Nyquist frequency (when in view).</span></figcaption><svg id="sam-spectrum" viewBox="0 0 640 225" role="img" aria-label="Original and reconstructed line spectra"></svg></figure>
+  <h4 class="sampling-table-title">Frequency mapping before quantization</h4>
+  <div class="sampling-table-wrap"><table class="sampling-table"><thead><tr><th>Input component</th><th>Amplitude</th><th>Baseband frequency</th><th>Result</th></tr></thead><tbody id="sam-mapping"></tbody></table></div>
+  <div class="sampling-listen"><div><h4>Listen and compare</h4><p class="muted">The reconstructed playback uses Fourier components below the device Nyquist frequency; DC is omitted from listening. Graphs retain DC. Start with low monitoring volume.</p></div><div class="additive-transport"><button type="button" id="sam-play-original" aria-pressed="false">Play original</button><button type="button" id="sam-play-recon" aria-pressed="false">Play reconstructed</button><button type="button" class="secondary" id="sam-stop">Stop</button></div></div>
+  <p id="sam-status" class="additive-status" role="status">Ready — select a signal to listen.</p>
+  <details class="additive-exercise"><summary>How sampling and reconstruction work</summary>
+    <div class="formula">x[n] = x(n / fₛ) · Δ = 2 / 2ᴮ · f_alias = |f − round(f / fₛ) fₛ|</div>
+    <p>Sampling measures a continuous waveform at equally spaced instants. Frequencies above half the sample rate fold into the baseband; at exactly the Nyquist frequency the sampled result depends on phase (a zero-phase sine can vanish). The ideal anti-aliasing option removes sinusoidal components at or above this boundary before sampling.</p>
+    <p>The quantizer uses a uniform mid-rise model on −1 to +1: 2ᴮ output levels at the centers of equally spaced bins. With quantization disabled, sample amplitudes retain floating-point precision. The RMS error is measured only between sampled and quantized values, not between continuous waveforms. No dither is applied.</p>
+    <p>Zero-order hold holds each sample until the next. Linear interpolation joins consecutive samples. Ideal periodic interpolation retains the discrete Fourier components at or below the virtual Nyquist frequency. Hold and linear reconstruction retain spectral images; linear interpolation attenuates them more strongly. The experiment uses a repeating 20 ms model to calculate exact periodic interpolation and line spectra, rather than simulating a specific hardware converter.</p>
+    <ol><li>Choose Aliasing and listen to both signals. An input at 6 kHz, sampled at 8 kHz, produces a 2 kHz alias. Enable the anti-aliasing filter and observe the rejected component.</li><li>Choose 4-bit quantization. Reduce bit depth and compare the steps, RMS error and spectral products. Toggle quantization off without changing the sample rate.</li><li>Choose Reconstruction images and switch between hold, linear and band-limited reconstruction. Compare the time-domain curves and the spectral images.</li><li>Choose Two harmonics and alter the sample rate. Observe how each component is mapped independently.</li></ol>
   </details>
 </div>
 </section><section><small>05 / REFERENCE</small><h2>Further Resources</h2><p><a href="https://www.dspguide.com/">The Scientist and Engineer’s Guide to Digital Signal Processing</a></p><p><a href="https://www.reaper.fm/userguide.php">REAPER User Guide</a></p></section></main><footer>Digital Composition Studio<br>Schulich School of Music · McGill University</footer></body></html>

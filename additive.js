@@ -215,7 +215,7 @@
   q('add-reset').addEventListener('click',()=>{stopSound();fref=220;applyPreset('saw');});
   q('add-play').addEventListener('click',async()=>{
     if(bank||pending){stopSound();return;}
-    window.dispatchEvent(new Event('dcs:stop:waveform'));
+    window.dispatchEvent(new Event('dcs:stop:waveform'));window.dispatchEvent(new Event('dcs:stop:sampling'));
     const token=++request;pending=true;pressState(false);status('Opening audio output…');
     try{
       audioContext=window.dcsGetAudioContext();
