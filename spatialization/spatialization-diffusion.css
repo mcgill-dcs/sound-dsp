@@ -1,0 +1,1 @@
+#df-meters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;text-align:center}.df-track{height:100px;background:#eee;display:flex;align-items:flex-end;border-radius:4px;overflow:hidden}.df-track>div{background:#b51232;width:100%}#df-map{max-width:420px}#df-meters small{font-size:clamp(.6rem,2vw,.8rem)}
