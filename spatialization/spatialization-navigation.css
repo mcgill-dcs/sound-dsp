@@ -1,0 +1,10 @@
+/* Module navigation; leaves the existing hero and shared CSS intact. */
+.sp-page .sp-module-nav,.sp-page .sp-module-bottom{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:16px 0;border-bottom:1px solid #ddd;background:transparent;color:#252525;position:static;width:100%;}
+.sp-page .sp-module-nav a{padding:5px 0;text-decoration:none;color:#444;}
+.sp-page .sp-module-nav a[aria-current=page]{color:var(--sp-red);font-weight:700;border-bottom:3px solid var(--sp-red);}
+.sp-page .sp-module-bottom{justify-content:space-between;}
+.sp-page a.sp-module-card{display:block;padding:24px;margin:16px 0;border:1px solid #ddd;border-radius:8px;background:#fafafa;color:#252525;text-decoration:none;}
+.sp-page a.sp-module-card:hover{border-color:var(--sp-red);background:#fff;}
+.sp-module-card h2{margin:8px 0;font-size:clamp(1.5rem,4vw,2rem);}
+.sp-page .sp-module-card small,.sp-module-cta{display:block;}
+.sp-page .sp-module-cta{color:var(--sp-red);font-weight:600;border-top:1px solid #ddd;padding-top:12px;margin-top:16px;}
