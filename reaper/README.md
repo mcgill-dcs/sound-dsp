@@ -1,22 +1,34 @@
-# DCS Sound & DSP Learning Hub — V1.3
+# DCS REAPER Learning Hub — v2.0
 
-## Local test
-Extract the ZIP and open index.html in Safari, Chrome or Firefox. No server or dependencies are required. Click concept cards and test the waveform controls. Start with low device volume. The phase control is visual only; audio is attenuated. The 15 initial concept notes provide introductory lessons, worked examples and exercises.
+This cumulative release includes all eight introductory lessons, a guided project with original synthetic practice sounds, a searchable quick reference and an introduction to five advanced topics.
 
-## GitHub Pages
-Upload the five files in this folder directly to the root of your existing repository (not inside another folder). Commit to main. In Settings > Pages choose Deploy from a branch, main, / (root). Wait for a successful deployment. Copy the exact published URL from Settings > Pages.
+## Install / update
+Extract DCS-REAPER-v2.0.zip. Place its `reaper/` directory directly in the root of the existing `sound-dsp` repository, replacing the previous REAPER directory after backing up any local changes. Do not replace the DSP files. The shared stylesheet at `../style.css` (relative to REAPER's home page) is required. Use the same GitHub Pages deployment as the DSP site.
+
+Local: open `reaper/index.html` inside the repository. GitHub Pages: open the existing published site URL followed by `reaper/`. The GitHub repository's HTML preview is not the published site.
 
 ## SharePoint
-Add an Embed web part and paste an iframe using the published HTTPS URL, width="100%", height="1000", title="DCS Sound and DSP Learning Hub", allow="autoplay". Test navigation and audio before publishing. If the domain or audio is blocked, use a native Quick Link to open the site in a separate tab. The site is public; do not upload student data or restricted material.
+Use a Quick Links web part pointing to the published REAPER URL, or embed it with an Embed web part if the domain is allowed by the tenant. For example (replace the placeholder with the actual published URL):
+```html
+<iframe src="https://YOUR-USERNAME.github.io/sound-dsp/reaper/" title="DCS REAPER Learning Hub" width="100%" height="1000" style="border:0"></iframe>
+```
+If embedding is restricted, use the Quick Link instead. No server, build or extra hosting needed. The GitHub Pages content is public; avoid student data or restricted material. Confirm institutional publishing permissions.
+
+## Acceptance tests
+- Open the REAPER landing page at desktop and phone widths. Verify the shared DCS header and styles. Open every module and check the previous/next and All modules links.
+- 01: at 48 kHz, buffer 256 gives 5.33 ms for one buffer; 512 gives 10.67 ms.
+- 02: select each workspace region; verify highlighted region and description.
+- 03: raise input gain to overload; reset; verify headroom indicator.
+- 04: trim, fade, split and reset; compare linear and equal-power crossfades.
+- 05: adjust EQ center, compressor ratio/threshold and delay feedback; check plots.
+- 06: compare pre/post sends, polarity cancellation and center/edge pan values.
+- 07: change the envelope shape, LFO waveform/rate and attack/release.
+- 08: 5 min, 48 kHz, 24-bit stereo gives 86.40 MB; 8 channels gives 345.60 MB. Test invalid duration and reset.
+- Guided exercise: download and unzip the three practice WAVs; import in REAPER; check checklist behavior and complete a render.
+- Reference: switch OS, search for Split, clear the search, inspect troubleshooting.
+- Advanced topics: open each resource; check the links to DSP and the introductory lessons.
+- Verify actual REAPER commands on the studio installation and test SharePoint embedding in a student account.
+- Confirm DSP page and its sound labs remain functional.
 
 ## Maintenance
-Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance and app.js for interaction. Keep the files together. The diagrams are schematic. Future releases will add interactive labs and a glossary. The labeled plots in the DSP module are idealized models. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
-
-## v1.1 — Acoustics
-Six expanded lessons, worked examples, dedicated SVG diagrams, REAPER exercises and self-checks. Other modules and audio engine remain unchanged. Replace content.js, app.js and style.css to update v1.0.
-
-## v1.2 — Digital audio
-Expanded Sampling, Quantization and Nyquist & Aliasing with worked examples, diagrams, REAPER exercises and self-checks. Existing acoustics and audio lab retained. Dedicated interactive sampling lab remains planned.
-
-## v1.3 — Digital signal processing
-Six expanded lessons: Filtering, Fourier Analysis, Delay & Convolution, Signal Flow, Modulation, and Dynamics Processing. Each includes a labeled explanatory diagram, mathematical principles, worked example, REAPER exercise and self-check. All 15 original concept lessons are now developed. Retains the existing Waveform Explorer. Replace app.js, content.js and README.md to update v1.2, or upload all five files. The additional dedicated interactive labs are planned for later releases.
+The project uses static HTML, shared DCS CSS, page-specific JavaScript and visual teaching models. No analytics, accounts, data collection or automatic sound playback. Practice WAVs are original, nonmusical synthetic signals. Browser simulations are intentionally simplified and are not replicas of REAPER's DSP or interface. Advanced material is introductory; room configuration must be checked with staff. Check commands and shortcuts against the installed REAPER version.

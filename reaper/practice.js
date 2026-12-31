@@ -1,0 +1,1 @@
+(()=>{let c=[...document.querySelectorAll('.practice-checks input')];const update=()=>{let n=c.filter(x=>x.checked).length;document.getElementById('practice-progress').textContent=n+' of '+c.length+' steps checked';document.getElementById('practice-bar').value=n};c.forEach(x=>x.addEventListener('change',update));update()})();
