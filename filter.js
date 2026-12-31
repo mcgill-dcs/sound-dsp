@@ -206,7 +206,7 @@
  function redraw(rebuild=true){controls();if(rebuild)sections=design(st,fs);drawResponses();if(!bank)emptySpectrum();}
  async function play(){
   if(bank||pending){stop();return;}
-  for(const k of ['waveform','additive','sampling'])window.dispatchEvent(new Event('dcs:stop:'+k));
+  for(const k of ['waveform','additive','sampling','spectrum'])window.dispatchEvent(new Event('dcs:stop:'+k));
   const id=++ticket;pending=true;buttons();status('Opening audio output…');
   try{const ctx=window.dcsGetAudioContext();await ctx.resume();if(ticket!==id)return;
    if(typeof ctx.createIIRFilter!=='function')throw new Error('This browser does not support Web Audio IIR filters.');

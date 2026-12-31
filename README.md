@@ -1,16 +1,16 @@
-# DCS Sound & DSP Learning Hub — V2.2
+# DCS Sound & DSP Learning Hub — V2.3
 
 ## Local test
 Extract the ZIP and open index.html in Safari, Chrome or Firefox. No server or dependencies are required. Click concept cards and test the waveform controls. Start with low device volume. The Waveform Explorer phase control is visual only; the Additive Synthesis Lab controls initial phase in both the theoretical model and its oscillator bank. Audio is attenuated. The 15 initial concept notes provide introductory lessons, worked examples and exercises.
 
 ## GitHub Pages
-Upload the eight files in this folder directly to the root of your existing repository (not inside another folder). Commit to main. In Settings > Pages choose Deploy from a branch, main, / (root). Wait for a successful deployment. Copy the exact published URL from Settings > Pages.
+Upload the nine files in this folder directly to the root of your existing repository (not inside another folder). Commit to main. In Settings > Pages choose Deploy from a branch, main, / (root). Wait for a successful deployment. Copy the exact published URL from Settings > Pages.
 
 ## SharePoint
 Add an Embed web part and paste an iframe using the published HTTPS URL, width="100%", height="1000", title="DCS Sound and DSP Learning Hub", allow="autoplay". Test navigation and audio before publishing. If the domain or audio is blocked, use a native Quick Link to open the site in a separate tab. The site is public; do not upload student data or restricted material.
 
 ## Maintenance
-Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance, app.js for lesson and waveform interaction, additive.js for additive synthesis, sampling.js for the ADC/DAC lab, and filter.js for the Filter Playground. Keep the files together. The diagrams are schematic. Future releases will add interactive labs and a glossary. The labeled plots in the DSP module are idealized models. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
+Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance, app.js for lesson and waveform interaction, additive.js for additive synthesis, sampling.js for the ADC/DAC lab, filter.js for the Filter Playground, and spectrum.js for FFT / STFT analysis. Keep the files together. The diagrams are schematic. Future releases will add interactive labs and a glossary. The labeled plots in the DSP module are idealized models. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
 
 ## v1.1 — Acoustics
 Six expanded lessons, worked examples, dedicated SVG diagrams, REAPER exercises and self-checks. Other modules and audio engine remain unchanged. Replace content.js, app.js and style.css to update v1.0.
@@ -62,3 +62,17 @@ Eight filter types: low-pass, high-pass, band-pass (constant peak gain), notch, 
 
 ### Update from v2.1
 Upload the eight files from the archive directly into the repository root, including the new filter.js. Test the low-pass cutoff at Q ≈ 0.707 (−3.01 dB), higher-order Butterworth cutoff, notch centre, positive/negative peaking EQ, flat all-pass magnitude, shelves, dry/filtered comparison and switching between labs. Lower monitoring volume first. The browser must support Web Audio IIRFilterNode for listening; response plots work independently.
+
+## v2.3 — Spectrum & Spectrogram Lab
+
+A fifth, independent laboratory for offline spectral analysis and synchronized listening. 
+- Six original generated test signals: two closely spaced sinusoids (1,000 and 1,060 Hz), linear chirp, harmonic stack, short impulses, noise bursts and a single sine.
+- Import a locally selected audio file using browser Web Audio decoding (supported formats vary by browser). No uploads, network requests or external dependencies. Files are limited to 60 MB; after local decoding, recordings over five minutes are rejected. The browser resamples the decoded audio to 48 kHz. Select any decoded channel or an arithmetic mono mix. Select a 1, 2, 4, 6 or 8 s excerpt (shorter if the audio is shorter), and its start within the recording. Only that excerpt is analysed and played.
+- Radix-2 FFT using rectangular, periodic Hann, Hamming and Blackman analysis windows of 256–8192 samples. Optional 2×/4× zero-padding; coherent window gain correction. DC and Nyquist bins are not doubled. The amplitude is dB relative to amplitude 1; the display clips below its selected floor/above 0 dB, while numerical readings are not clipped. This is an amplitude spectrum, not a calibrated PSD or SPL.
+- STFT with 0%, 50%, 75% or 87.5% overlap. Window centres are spaced by the hop size, with zero padding beyond the excerpt edges. Computation is asynchronous in small batches and interrupted by new settings. Display uses max pooling if multiple frames or frequency bins share a pixel; the heatmap is a visualization of the STFT and not a power-averaged measurement.
+- Waveform cursor/window, spectrogram and spectrum at cursor are synchronized. Both plots can be clicked to position the cursor; the frequency spectrum can be clicked to position the probe. Linear/logarithmic frequencies, 2/5/10 kHz or Nyquist upper bound, adjustable dB floor, strongest non-DC and probe-bin readings. A logarithmic axis omits DC. The largest bin is the strongest FFT bin, not an interpolated fundamental-frequency estimator.
+- Playback from cursor of the exact selected mono excerpt at a deliberately attenuated level. Cursor advances during playback. Clicking another lab's Play button stops this lab, and vice versa. Spectrum & Timbre and Fourier Analysis lessons link to the new lab.
+
+### Update from v2.2
+
+Upload the nine files directly into the GitHub repository root, including the new spectrum.js. Test close tones at 256 and 8192 samples, change zero padding without changing window duration, compare transient timing at different windows, change overlap, test linear/log axes and the cursor/probe, import an audio file, select channels and excerpts, then test playback and audio exclusivity. Start with low monitoring volume. File support and embedded audio playback depend on the student's browser.

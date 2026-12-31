@@ -111,3 +111,26 @@
 .filter-lab button:disabled{opacity:.45;cursor:not-allowed}
 .filter-probe{grid-template-columns:minmax(0,1fr) auto auto}
 @media(max-width:660px){.filter-probe{grid-template-columns:1fr}}
+
+/* V2.3 · Spectrum & Spectrogram Lab */
+.spectrum-settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.spectrum-lab select{background:white;color:#222;border:1px solid #c9c9c9;padding:6px 7px;border-radius:3px;font:inherit;width:100%;margin-top:4px;min-width:0}
+.spectrum-lab select:focus-visible,.spectrum-lab input:focus-visible{outline:3px solid #00759c}
+.spectrum-lab input[type=file]{width:100%;font-size:12px;margin-top:6px;display:block}
+.spectrum-lab input:disabled,.spectrum-lab select:disabled{opacity:.48;cursor:not-allowed}
+.spectrum-lab .sampling-group output{color:#222;font-weight:600}
+#sp-file-info{overflow-wrap:anywhere;line-height:1.4}
+.spectrum-metrics{margin:12px 0}
+.spectrum-metrics strong{font-size:17px}
+.spectrum-transport{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:white;border:1px solid #ddd;padding:12px}
+.spectrum-transport label{margin:0}
+.spectrum-transport input{display:block;margin:5px 0 0}
+.spectrum-figure{margin:12px 0}
+.spectrum-figure canvas{display:block;width:100%;height:auto;margin:8px 0;cursor:crosshair}
+.spectrum-figure svg{display:block;width:100%;cursor:crosshair}
+.spectrum-figure figcaption span{line-height:1.4}
+.spectrum-progress{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:#555;margin-top:5px}
+.spectrum-progress progress{width:150px;height:8px;accent-color:#b7192b}
+.spectrum-figure label{max-width:450px;margin:8px 0 0}
+@media(max-width:850px){.spectrum-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.spectrum-settings .sampling-group:last-child{grid-column:1/-1}}
+@media(max-width:660px){.spectrum-settings,.spectrum-transport{grid-template-columns:1fr}.spectrum-settings .sampling-group:last-child{grid-column:auto}.spectrum-metrics strong{font-size:15px}.spectrum-figure{padding:6px}.spectrum-figure canvas{min-height:130px;object-fit:contain}}

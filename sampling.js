@@ -201,7 +201,7 @@
  }
  async function play(kind){
   if(bank?.kind===kind||pending===kind){stop();return;}
-  window.dispatchEvent(new Event('dcs:stop:waveform'));window.dispatchEvent(new Event('dcs:stop:additive'));window.dispatchEvent(new Event('dcs:stop:filter'));
+  window.dispatchEvent(new Event('dcs:stop:waveform'));window.dispatchEvent(new Event('dcs:stop:additive'));window.dispatchEvent(new Event('dcs:stop:filter'));window.dispatchEvent(new Event('dcs:stop:spectrum'));
   const id=++ticket;pending=kind;buttons();status('Opening audio output…');
   try{const ctx=window.dcsGetAudioContext();await ctx.resume();if(id!==ticket)return;
    const old=bank;bank=startBank(ctx,kind);pending=null;dispose(old);buttons();playingStatus();
