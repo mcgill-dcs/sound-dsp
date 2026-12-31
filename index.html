@@ -1,1 +1,77 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DCS | Sound & Digital Signal Processing</title><link rel="stylesheet" href="style.css"><script defer src="content.js"></script><script defer src="app.js"></script></head><body><header><strong>DCS</strong><span>Digital Composition Studio · McGill University</span></header><nav><a href="#home">Theory</a><a href="#module-0">Acoustics</a><a href="#module-1">Digital Audio</a><a href="#module-2">DSP</a><a href="#lab">Sound Lab</a></nav><main id="home"><section class="hero"><div><small>LEARNING RESOURCES / THEORY</small><h1>Sound & Digital<br>Signal Processing</h1><p>From acoustic vibrations to digital sound. Explore the fundamental principles behind electronic music and audio technology.</p></div><svg id="hero-wave" viewBox="0 0 300 120" aria-hidden="true"></svg></section><div id="modules"></div><section id="lab"><small>04 / EXPERIMENT</small><h2>Interactive Sound Lab</h2><div class="lab"><h3>Waveform Explorer</h3><p>Explore frequency, amplitude and phase. Start with your device volume low.</p><label>Waveform <select id="type"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label><svg id="plot" viewBox="0 0 600 200" role="img" aria-label="Waveform over 20 milliseconds"></svg><div class="controls"><label>Frequency <output id="fv"></output><input id="freq" type="range" min="50" max="1000" value="220"></label><label>Amplitude <output id="av"></output><input id="amp" type="range" min="0" max="1" step=".01" value=".8"></label><label>Phase <output id="pv"></output><input id="phase" type="range" min="0" max="360" value="0"></label></div><p id="metrics"></p><button id="play">Play tone</button> <button id="reset" class="secondary">Reset</button><p class="muted">Audio is attenuated for demonstration. Phase controls the displayed waveform; absolute phase is not generally audible for a steady isolated tone.</p></div></section><section><small>05 / REFERENCE</small><h2>Further Resources</h2><p><a href="https://www.dspguide.com/">The Scientist and Engineer’s Guide to Digital Signal Processing</a></p><p><a href="https://www.reaper.fm/userguide.php">REAPER User Guide</a></p></section></main><footer>Digital Composition Studio<br>Schulich School of Music · McGill University</footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DCS | Sound & Digital Signal Processing</title><link rel="stylesheet" href="style.css"><script defer src="content.js"></script><script defer src="app.js"></script><script defer src="additive.js"></script></head><body><header><strong>DCS</strong><span>Digital Composition Studio · McGill University</span></header><nav><a href="#home">Theory</a><a href="#module-0">Acoustics</a><a href="#module-1">Digital Audio</a><a href="#module-2">DSP</a><a href="#lab">Sound Lab</a></nav><main id="home"><section class="hero"><div><small>LEARNING RESOURCES / THEORY</small><h1>Sound & Digital<br>Signal Processing</h1><p>From acoustic vibrations to digital sound. Explore the fundamental principles behind electronic music and audio technology.</p></div><svg id="hero-wave" viewBox="0 0 300 120" aria-hidden="true"></svg></section><div id="modules"></div><section id="lab"><small>04 / EXPERIMENT</small><h2>Interactive Sound Lab</h2><div class="lab-jump"><a href="#waveform-lab">Waveform Explorer</a><a href="#additive-lab">Additive Synthesis Lab</a></div><div class="lab" id="waveform-lab"><h3>Waveform Explorer</h3><p>Explore frequency, amplitude and phase. Start with your device volume low.</p><label>Waveform <select id="type"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Sawtooth</option></select></label><svg id="plot" viewBox="0 0 600 200" role="img" aria-label="Waveform over 20 milliseconds"></svg><div class="controls"><label>Frequency <output id="fv"></output><input id="freq" type="range" min="50" max="1000" value="220"></label><label>Amplitude <output id="av"></output><input id="amp" type="range" min="0" max="1" step=".01" value=".8"></label><label>Phase <output id="pv"></output><input id="phase" type="range" min="0" max="360" value="0"></label></div><p id="metrics"></p><button id="play">Play tone</button> <button id="reset" class="secondary">Reset</button><p class="muted">Audio is attenuated for demonstration. Phase controls the displayed waveform; absolute phase is not generally audible for a steady isolated tone.</p></div><div class="lab additive-lab" id="additive-lab">
+  <div class="additive-heading">
+    <div>
+      <h3>Additive Synthesis Lab</h3>
+      <p>Build a sound by combining sinusoidal partials. Change their frequencies, amplitudes and phases, then compare the spectrum with the resulting waveform.</p>
+    </div>
+    <div class="additive-transport">
+      <button id="add-play" type="button" aria-pressed="false">Play sound</button>
+      <button class="secondary" id="add-reset" type="button">Reset</button>
+    </div>
+  </div>
+  <div class="additive-settings">
+    <label for="add-preset">Spectrum preset
+      <select id="add-preset">
+        <option value="sine">Sine</option>
+        <option value="saw">Sawtooth approximation</option>
+        <option value="square">Square approximation</option>
+        <option value="triangle">Triangle approximation</option>
+        <option value="bright">Bright harmonic tone</option>
+        <option value="inharmonic">Inharmonic spectrum</option>
+        <option value="custom">Custom</option>
+      </select>
+    </label>
+    <label for="add-base"><span>Reference frequency <output id="add-base-out">220 Hz</output></span>
+      <input id="add-base" type="range" min="55" max="660" step="1" value="220">
+    </label>
+    <label for="add-mode">Frequency mode
+      <select id="add-mode">
+        <option value="harmonic">Harmonic (integer multiples)</option>
+        <option value="free">Free frequency ratios</option>
+      </select>
+    </label>
+  </div>
+  <div class="additive-plots">
+    <figure class="additive-figure">
+      <figcaption><strong>Line spectrum</strong><span>Relative linear amplitude · after headroom</span></figcaption>
+      <svg id="add-spectrum" viewBox="0 0 480 205" role="img" aria-label="Amplitude spectrum"></svg>
+    </figure>
+    <figure class="additive-figure">
+      <figcaption><strong>Resulting waveform</strong><span>Ideal signal at time zero · after headroom</span></figcaption>
+      <svg id="add-wave" viewBox="0 0 480 205" role="img" aria-label="Calculated time-domain waveform"></svg>
+    </figure>
+  </div>
+  <div class="additive-metrics" aria-label="Signal summary">
+    <div><span>Active partials</span><strong id="add-count">–</strong></div>
+    <div><span>Headroom gain</span><strong id="add-headroom">–</strong></div>
+    <div><span>Window peak</span><strong id="add-peak">–</strong></div>
+    <div><span>Reference period</span><strong id="add-period">–</strong></div>
+  </div>
+  <div class="additive-subhead">
+    <h4>Partial parameters</h4>
+    <div class="additive-actions">
+      <button type="button" class="secondary" id="add-enable">Enable all</button>
+      <button type="button" class="secondary" id="add-mute">Mute all</button>
+      <button type="button" class="secondary" id="add-phase-zero">Zero phases</button>
+      <button type="button" class="secondary" id="add-phase-random">Randomize phases</button>
+    </div>
+  </div>
+  <div class="additive-row-labels additive-row" aria-hidden="true"><span>Partial</span><span>Ratio</span><span>Frequency</span><span>Amplitude</span><span>Phase</span></div>
+  <div id="add-partials"></div>
+  <p class="muted" id="add-note">Audio is attenuated independently of the graphs. Start with your monitoring volume low. The waveform is calculated at the initial phase, not a live oscilloscope. The time window spans four reference periods (not necessarily four periods of an inharmonic signal).</p>
+  <p class="additive-status" id="add-status" role="status">Ready — select Play sound to listen.</p>
+  <details class="additive-exercise">
+    <summary>How additive synthesis works</summary>
+    <div class="formula">x(t) = g Σ Aₖ sin(2π rₖ fᵣ t + φₖ)</div>
+    <p>Each partial has amplitude Aₖ, frequency rₖ fᵣ (frequency ratio × reference frequency) and initial phase φₖ. The headroom gain g = 1 / max(1, Σ Aₖ) prevents the sum from exceeding an absolute amplitude of one. The spectrum combines coincident frequencies as complex phasors; the waveform sums the individual sinusoids. Playback has an additional fixed attenuation for comfortable demonstration.</p>
+    <p>In harmonic mode, the ratios are integers. In free mode, they may be fractional, so a common period is not guaranteed. Finite sums approximate ideal waveforms rather than reproducing their unlimited harmonic series.</p>
+    <h4>Try these experiments</h4>
+    <ol>
+      <li>Choose Sine, then Square. Notice which partials appear and compare the timbre. Change a single amplitude.</li>
+      <li>Choose Sawtooth, then Randomize phases. For distinct frequencies the line magnitudes remain unchanged, while the waveform shape changes. Compare what you hear.</li>
+      <li>Choose Inharmonic spectrum and inspect the frequency ratios. Move one ratio and listen to how the pitch impression and spectral pattern change.</li>
+      <li>In Free mode, set two enabled partials to the same ratio with equal amplitudes. Set their phases to 0° and 180°: their contributions cancel. Disable all other partials to hear the cancellation.</li>
+    </ol>
+  </details>
+</div>
+</section><section><small>05 / REFERENCE</small><h2>Further Resources</h2><p><a href="https://www.dspguide.com/">The Scientist and Engineer’s Guide to Digital Signal Processing</a></p><p><a href="https://www.reaper.fm/userguide.php">REAPER User Guide</a></p></section></main><footer>Digital Composition Studio<br>Schulich School of Music · McGill University</footer></body></html>
