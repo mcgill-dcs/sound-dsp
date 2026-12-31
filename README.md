@@ -1,16 +1,16 @@
-# DCS Sound & DSP Learning Hub — V2.1
+# DCS Sound & DSP Learning Hub — V2.2
 
 ## Local test
 Extract the ZIP and open index.html in Safari, Chrome or Firefox. No server or dependencies are required. Click concept cards and test the waveform controls. Start with low device volume. The Waveform Explorer phase control is visual only; the Additive Synthesis Lab controls initial phase in both the theoretical model and its oscillator bank. Audio is attenuated. The 15 initial concept notes provide introductory lessons, worked examples and exercises.
 
 ## GitHub Pages
-Upload the seven files in this folder directly to the root of your existing repository (not inside another folder). Commit to main. In Settings > Pages choose Deploy from a branch, main, / (root). Wait for a successful deployment. Copy the exact published URL from Settings > Pages.
+Upload the eight files in this folder directly to the root of your existing repository (not inside another folder). Commit to main. In Settings > Pages choose Deploy from a branch, main, / (root). Wait for a successful deployment. Copy the exact published URL from Settings > Pages.
 
 ## SharePoint
 Add an Embed web part and paste an iframe using the published HTTPS URL, width="100%", height="1000", title="DCS Sound and DSP Learning Hub", allow="autoplay". Test navigation and audio before publishing. If the domain or audio is blocked, use a native Quick Link to open the site in a separate tab. The site is public; do not upload student data or restricted material.
 
 ## Maintenance
-Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance, app.js for lesson and waveform interaction, additive.js for additive synthesis, and sampling.js for the ADC/DAC lab. Keep the files together. The diagrams are schematic. Future releases will add interactive labs and a glossary. The labeled plots in the DSP module are idealized models. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
+Edit content.js for concept notes (title, diagram key, overview, formula, exercise). Edit style.css for appearance, app.js for lesson and waveform interaction, additive.js for additive synthesis, sampling.js for the ADC/DAC lab, and filter.js for the Filter Playground. Keep the files together. The diagrams are schematic. Future releases will add interactive labs and a glossary. The labeled plots in the DSP module are idealized models. No analytics, external scripts, or student data collection are included. Confirm institutional approval for public use of the DCS/McGill name.
 
 ## v1.1 — Acoustics
 Six expanded lessons, worked examples, dedicated SVG diagrams, REAPER exercises and self-checks. Other modules and audio engine remain unchanged. Replace content.js, app.js and style.css to update v1.0.
@@ -49,3 +49,16 @@ The third interactive lab offers three stages: continuous source, virtual ADC an
 
 ### Update from v2.0
 Upload all seven files directly to the repository root, including the new sampling.js. Existing concept content is unchanged. Test the aliasing preset (6 kHz at 8 kHz → 2 kHz), the anti-aliasing toggle, quantization on/off, all reconstruction methods, and switching audio between all three labs. Start with a low monitoring volume.
+
+## v2.2 — Filter Playground
+
+Eight filter types: low-pass, high-pass, band-pass (constant peak gain), notch, low shelf, high shelf, peaking EQ and all-pass. Control cutoff/centre frequency, Q, order, EQ gain and shelf shape S as relevant to the selected topology. First-order and 4th/6th/8th-order Butterworth options are available for low/high-pass; the second-order option has adjustable Q (default 1/sqrt(2)). Higher-order Butterworth sections use their specific pole Q values, not repeated identical biquads. Nominal roll-offs are 6–48 dB/octave; digital responses warp near Nyquist.
+
+- Logarithmic magnitude and wrapped/unwrapped phase plots use complex response calculations from the exact normalized IIR coefficients. The initial model uses 48 kHz; playback reconfigures it to the AudioContext's actual rate. The phase at an exact or numerically negligible zero is undefined. Gain below −160 dB is shown as below the readout floor; the magnitude graph clips below its display range.
+- Independent response probe, direct probe-to-filter and oscillator-to-filter tuning controls. Active order and model sample rate shown.
+- Five test sources: deterministic white noise, approximate pink-like noise (octave-stepped random components), sine, square and sawtooth. Noise is generated locally and loops. Native Web Audio periodic/oscillator sources and IIR nodes; the dry and filtered branches share a conservative playback gain and are crossfaded on selection. Parameter edits update plots immediately and replace/crossfade the filter chain after a short debounce; this avoids discontinuous coefficient replacement on a running IIR.
+- Live dry and filtered spectra use browser FFT analysers and illustrate the response to the selected input, not a measured or calibrated transfer function. Nearest-bin values are plotted on a log frequency axis; resolution is limited at low frequencies.
+- All four laboratories are mutually exclusive. The Filtering lesson links to the new lab. No external libraries or recorded assets are required.
+
+### Update from v2.1
+Upload the eight files from the archive directly into the repository root, including the new filter.js. Test the low-pass cutoff at Q ≈ 0.707 (−3.01 dB), higher-order Butterworth cutoff, notch centre, positive/negative peaking EQ, flat all-pass magnitude, shelves, dry/filtered comparison and switching between labs. Lower monitoring volume first. The browser must support Web Audio IIRFilterNode for listening; response plots work independently.
